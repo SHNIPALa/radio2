@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  radio-bot:
+    build: .
+    container_name: radio-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "443:443"  # Используем порт 443
+      - "80:80"    # Для редиректа с HTTP на HTTPS
+    volumes:
+      - ./music:/app/music
+      - ./ssl:/app/ssl  # Для SSL сертификатов
+    environment:
+      - TZ=Europe/Moscow
